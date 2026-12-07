@@ -3,171 +3,349 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080808">
-<title>GEOBAZA</title>
+<title>GEOBAZA — Marketplace</title>
 <style>
+:root{--bg:#080808;--panel:#151515;--panel2:#202020;--line:#292929;--pink:#ed168d;--pink2:#ff1493;--muted:#aaa;--white:#fff}
 *{box-sizing:border-box}
-body{
- margin:0;background:#080808;color:white;
- font-family:Arial,sans-serif;
-}
-header{
- position:sticky;top:0;background:#080808;
- padding:16px;z-index:10;
- display:flex;justify-content:space-between;
- align-items:center;border-bottom:1px solid #252525;
-}
-.logo{font-size:25px;font-weight:900}
-.logo span{color:#ff1493}
-button{cursor:pointer;border:0}
-.tabs{
- display:flex;justify-content:space-around;
- padding:14px 4px;color:#aaa;
-}
-.tabs span{padding:9px;font-size:13px}
-.tabs .active{background:#ed168d;color:white;border-radius:20px}
-.storybar{display:flex;gap:14px;overflow:auto;padding:12px}
-.story{text-align:center;min-width:60px;font-size:11px}
-.circle{
- width:55px;height:55px;border-radius:50%;
- border:3px solid #ed168d;
- display:grid;place-items:center;font-size:23px;
- background:#222;margin:auto auto 6px;
-}
-.post{
- margin:12px;border:1px solid #292929;
- border-radius:16px;overflow:hidden;
- background:#141414;
-}
-.posthead{padding:12px;display:flex;align-items:center;gap:9px}
-.avatar{
- width:37px;height:37px;border-radius:50%;
- background:#ed168d;display:grid;place-items:center;
-}
-.postmedia{
- height:430px;position:relative;
- display:flex;align-items:center;justify-content:center;
- background:linear-gradient(145deg,#40102f,#111,#28113c);
- font-size:75px;
-}
-.play{
- position:absolute;background:#0009;
- border-radius:50%;padding:15px;font-size:25px;
-}
-.actions{
- position:absolute;right:12px;bottom:18px;
- display:grid;gap:19px;text-align:center;
-}
-.actions button{background:transparent;color:white;font-size:25px}
-.actions small{display:block;font-size:11px}
-.description{padding:12px;font-size:14px;line-height:1.6}
-.pink{color:#ff1493}
-nav{
- position:fixed;bottom:0;left:0;right:0;
- background:#101010;border-top:1px solid #333;
- display:flex;justify-content:space-around;
- padding:12px 4px calc(12px + env(safe-area-inset-bottom));
- z-index:20;
-}
-nav button{background:none;color:#aaa;font-size:12px}
-nav .selected{color:#ff1493}
-nav .plus{
- background:#ed168d;color:white;
- width:48px;height:43px;border-radius:14px;font-size:27px;
-}
-main{padding-bottom:85px}
+html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+body{overflow:hidden}
+button,input,textarea,select{font:inherit}
+button{border:0;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--pink)}
+.hidden{display:none!important}
+#app{height:100dvh;max-width:720px;margin:auto;position:relative;background:#080808;overflow:hidden}
+.topbar{height:60px;position:absolute;z-index:20;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:linear-gradient(#080808 70%,transparent)}
+.brand{font-weight:900;font-size:23px;letter-spacing:-.7px;display:flex;align-items:center;gap:7px}
+.pin{color:var(--pink);font-size:26px}
+.top-actions{display:flex;gap:15px}
+.icon-btn{background:transparent;font-size:22px;padding:7px;position:relative}
+.dot{position:absolute;right:0;top:0;background:#f22;color:#fff;border-radius:50%;font-size:10px;padding:2px 5px}
+.screen{position:absolute;inset:0;display:none;padding-top:60px;padding-bottom:76px;overflow-y:auto;overscroll-behavior:contain}
+.screen.active{display:block}
+.feed-tabs{position:sticky;top:0;z-index:8;display:flex;justify-content:center;gap:8px;padding:8px;background:#080808eF}
+.feed-tabs button{background:transparent;color:#bbb;padding:9px 13px;border-radius:20px;font-size:13px;white-space:nowrap}
+.feed-tabs button.active{background:var(--pink);color:#fff;font-weight:bold}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:9px 14px 13px;scrollbar-width:none}
+.stories::-webkit-scrollbar{display:none}
+.story{min-width:62px;text-align:center;font-size:11px;color:#ddd}
+.story-ring{width:57px;height:57px;border-radius:50%;padding:3px;margin:0 auto 5px;background:linear-gradient(135deg,#ff1493,#7b2cff)}
+.story-ring>span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#222;border:2px solid #080808;font-size:23px}
+.story.add .story-ring{background:#444}
+.feed{height:calc(100% - 155px);overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+.feed::-webkit-scrollbar{display:none}
+.video-card{height:100%;min-height:480px;position:relative;scroll-snap-align:start;overflow:hidden;background:#171017;border-top:1px solid #222}
+.media-bg{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 38%,#6a174d,#21101f 50%,#080808);font-size:110px}
+.media-bg.blue{background:radial-gradient(circle at 50% 38%,#1b4567,#10141d 58%,#080808)}
+.media-bg.gold{background:radial-gradient(circle at 50% 38%,#7a5420,#241a10 58%,#080808)}
+.media-bg img,.media-bg video{width:100%;height:100%;object-fit:cover}
+.media-shade{position:absolute;inset:0;background:linear-gradient(180deg,#0005,transparent 25%,transparent 58%,#000b)}
+.playmark{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:65px;height:65px;border-radius:50%;background:#0007;display:grid;place-items:center;font-size:27px;padding-left:4px}
+.post-info{position:absolute;left:15px;right:84px;bottom:22px;z-index:3}
+.author{display:flex;align-items:center;gap:9px;margin-bottom:10px;font-weight:bold}
+.avatar{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ed168d,#7024a8);font-size:20px;border:1px solid #fff5}
+.verified{color:var(--pink);font-size:14px}
+.location{font-size:12px;color:#ddd;margin-top:3px;font-weight:normal}
+.caption{font-size:14px;line-height:1.45;text-shadow:0 1px 3px #000}
+.tags{color:#ff78c4;margin-top:6px}
+.side-actions{position:absolute;right:12px;bottom:25px;z-index:4;display:flex;flex-direction:column;gap:17px;align-items:center}
+.side-actions button{background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:27px;text-shadow:0 1px 4px #000;padding:0}
+.side-actions small{font-size:11px;text-shadow:0 1px 4px #000}
+.side-actions .liked{color:#ff267f}
+.bottom-nav{position:absolute;z-index:30;bottom:0;left:0;right:0;height:76px;padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:#101010;border-top:1px solid #292929;display:flex;justify-content:space-around;align-items:center}
+.bottom-nav button{background:transparent;color:#999;font-size:11px;min-width:54px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.bottom-nav button b{font-size:23px;font-weight:normal}
+.bottom-nav button.selected{color:var(--pink)}
+.bottom-nav .create{background:var(--pink);color:#fff;width:48px;height:43px;border-radius:14px;font-size:29px;min-width:48px;display:grid;place-items:center;box-shadow:0 0 18px #ed168d55}
+.page-title{font-size:22px;font-weight:800;padding:16px}
+.searchbar{margin:0 15px 15px;background:#1b1b1b;border:1px solid #333;border-radius:14px;padding:12px;display:flex;gap:8px}
+.searchbar input{background:transparent;border:0;color:#fff;outline:0;width:100%}
+.chips{display:flex;gap:8px;overflow:auto;padding:0 15px 14px}
+.chips button{white-space:nowrap;background:#202020;border:1px solid #333;border-radius:20px;padding:9px 13px;color:#ddd}
+.grid-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding:0 13px 20px}
+.product{background:#171717;border:1px solid #292929;border-radius:15px;overflow:hidden}
+.product-art{height:145px;display:grid;place-items:center;font-size:60px;background:linear-gradient(135deg,#421332,#171717)}
+.product-info{padding:10px;font-size:13px;line-height:1.4}
+.product-info strong{display:block;margin-bottom:5px}
+.price{color:#ff69b4;font-weight:bold}
+.muted{color:#999;font-size:12px}
+.primary{background:var(--pink);color:#fff;border-radius:12px;padding:12px 15px;font-weight:bold}
+.secondary{background:#252525;color:#fff;border:1px solid #383838;border-radius:12px;padding:11px 14px}
+.panel{margin:12px 14px;background:#171717;border:1px solid #292929;border-radius:16px;padding:15px}
+.row{display:flex;align-items:center;gap:12px}
+.row.between{justify-content:space-between}
+.big-avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#ed168d,#6427a5);display:grid;place-items:center;font-size:32px}
+.stat{flex:1;text-align:center}
+.stat strong{display:block;font-size:18px}
+.stat span{font-size:11px;color:#aaa}
+.menu-row{padding:15px 2px;border-bottom:1px solid #292929;display:flex;justify-content:space-between;align-items:center}
+.menu-row:last-child{border:0}
+.chat-row{padding:13px 15px;border-bottom:1px solid #252525;display:flex;align-items:center;gap:12px}
+.chat-row .avatar{flex-shrink:0}
+.chat-preview{color:#999;font-size:12px;margin-top:4px}
+.modal{position:absolute;z-index:50;inset:0;background:#000b;display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.sheet{width:100%;max-width:720px;max-height:88%;overflow:auto;background:#181818;border-radius:22px 22px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));border:1px solid #333}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:bold;margin-bottom:16px}
+.close{background:#303030;border-radius:50%;width:32px;height:32px;font-size:19px}
+.field{width:100%;background:#242424;border:1px solid #3b3b3b;color:#fff;border-radius:12px;padding:12px;margin:7px 0 13px}
+textarea.field{min-height:90px;resize:vertical}
+.upload-box{border:1px dashed #666;border-radius:14px;padding:20px;text-align:center;color:#bbb;margin:10px 0}
+.comment{padding:12px 0;border-bottom:1px solid #303030;font-size:14px}
+.comment small{color:#999}
+.comment-form{display:flex;gap:8px;margin-top:12px}
+.comment-form input{flex:1;min-width:0;background:#242424;border:1px solid #444;border-radius:20px;padding:11px;color:#fff}
+.notice{margin:14px;padding:12px;background:#241526;border:1px solid #6c2450;border-radius:12px;color:#eab5d2;font-size:12px;line-height:1.5}
+.empty{text-align:center;padding:45px 20px;color:#aaa}
+.language{background:#222;color:#fff;border:1px solid #444;border-radius:9px;padding:7px}
+@media(min-width:600px){.video-card{border-radius:16px;margin:8px 14px;height:calc(100% - 16px)}.feed{height:calc(100% - 155px)}}
 </style>
 </head>
 <body>
-<header>
- <div class="logo"><span>📍</span> GEOBAZA</div>
- <div>🔍　🔔</div>
-</header>
+<div id="app">
+ <header class="topbar">
+  <div class="brand"><span class="pin">📍</span> GEOBAZA</div>
+  <div class="top-actions">
+   <button class="icon-btn" onclick="showScreen('catalog')">⌕</button>
+   <button class="icon-btn" onclick="showToast('Уведомления появятся после подключения аккаунта')">♧<span class="dot">3</span></button>
+   <select class="language" id="lang" onchange="changeLang(this.value)" aria-label="Language"><option value="ru">RU</option><option value="ka">GE</option><option value="az">AZ</option></select>
+  </div>
+ </header>
 
-<div class="tabs">
- <span class="active">Для вас</span>
- <span>Подписки</span>
- <span>Рядом</span>
- <span>Новинки</span>
-</div>
+ <section class="screen active" id="home">
+  <div class="feed-tabs" id="feedTabs">
+   <button class="active" onclick="setFeedTab(this,'Для вас')">Для вас</button>
+   <button onclick="setFeedTab(this,'Подписки')">Подписки</button>
+   <button onclick="setFeedTab(this,'Рядом')">Рядом</button>
+   <button onclick="setFeedTab(this,'Популярное')">Популярное</button>
+  </div>
+  <div class="stories">
+   <div class="story add" onclick="openCreate()"><div class="story-ring"><span>＋</span></div>История</div>
+   <div class="story"><div class="story-ring"><span>🍬</span></div>Candy WOW</div>
+   <div class="story"><div class="story-ring"><span>📱</span></div>Техника</div>
+   <div class="story"><div class="story-ring"><span>🚗</span></div>Авто</div>
+   <div class="story"><div class="story-ring"><span>🏠</span></div>Дом</div>
+   <div class="story"><div class="story-ring"><span>👗</span></div>Мода</div>
+  </div>
+  <div class="feed" id="feed">
+   <article class="video-card">
+    <div class="media-bg">🍬</div><div class="media-shade"></div><div class="playmark">▶</div>
+    <div class="post-info">
+     <div class="author"><div class="avatar">🍭</div><div>Candy WOW Market <span class="verified">✓</span><div class="location">Тбилиси · Сейчас</div></div></div>
+     <div class="caption"><b>Новинка! Teddy Dino Land 🦖</b><br>Желейные драже с сюрпризом! Опт и розница. Есть в Тбилиси и Батуми!<div class="tags">#GEOBAZA #Candy #Teddy</div></div>
+    </div>
+    <div class="side-actions">
+     <button onclick="toggleLike(this)">♡<small>328</small></button>
+     <button onclick="openComments('Candy WOW Market')">●<small>27</small></button>
+     <button onclick="toggleSave(this)">🔖<small>Сохранить</small></button>
+     <button onclick="sharePost()">↗<small>Поделиться</small></button>
+     <button onclick="showToast('Профиль Candy WOW Market')"><span class="avatar">🍭</span><small>Магазин</small></button>
+    </div>
+   </article>
+   <article class="video-card">
+    <div class="media-bg blue">🚘</div><div class="media-shade"></div><div class="playmark">▶</div>
+    <div class="post-info">
+     <div class="author"><div class="avatar">🚗</div><div>AutoGeo <span class="verified">✓</span><div class="location">Батуми · Сегодня</div></div></div>
+     <div class="caption"><b>Автомобили в Грузии</b><br>Продажа и обмен. Напишите продавцу!<div class="tags">#Auto #Georgia #Batumi</div></div>
+    </div>
+    <div class="side-actions">
+     <button onclick="toggleLike(this)">♡<small>124</small></button>
+     <button onclick="openComments('AutoGeo')">●<small>12</small></button>
+     <button onclick="toggleSave(this)">🔖<small>Сохранить</small></button>
+     <button onclick="sharePost()">↗<small>Поделиться</small></button>
+     <button onclick="showToast('Профиль AutoGeo')"><span class="avatar">🚗</span><small>Магазин</small></button>
+    </div>
+   </article>
+   <article class="video-card">
+    <div class="media-bg gold">☕</div><div class="media-shade"></div><div class="playmark">▶</div>
+    <div class="post-info">
+     <div class="author"><div class="avatar">☕</div><div>BELLEORO Coffee<div class="location">Тбилиси · Вчера</div></div></div>
+     <div class="caption"><b>Аромат свежего кофе</b><br>Зёрна и молотый кофе. Заказы оптом и в розницу.<div class="tags">#Coffee #Georgia</div></div>
+    </div>
+    <div class="side-actions">
+     <button onclick="toggleLike(this)">♡<small>86</small></button>
+     <button onclick="openComments('BELLEORO Coffee')">●<small>9</small></button>
+     <button onclick="toggleSave(this)">🔖<small>Сохранить</small></button>
+     <button onclick="sharePost()">↗<small>Поделиться</small></button>
+     <button onclick="showToast('Профиль BELLEORO Coffee')"><span class="avatar">☕</span><small>Магазин</small></button>
+    </div>
+   </article>
+  </div>
+ </section>
 
-<div class="storybar">
- <div class="story"><div class="circle">＋</div>История</div>
- <div class="story"><div class="circle">🍬</div>Candy WOW</div>
- <div class="story"><div class="circle">📱</div>Техника</div>
- <div class="story"><div class="circle">🚗</div>Авто</div>
- <div class="story"><div class="circle">🏠</div>Дом</div>
-</div>
+ <section class="screen" id="catalog">
+  <div class="page-title">Каталог GEOBAZA</div>
+  <div class="searchbar">⌕ <input id="productSearch" placeholder="Поиск товаров и магазинов" oninput="filterProducts()"></div>
+  <div class="chips">
+   <button onclick="filterCategory('Все')">Все</button><button onclick="filterCategory('Сладости')">🍬 Сладости</button><button onclick="filterCategory('Техника')">📱 Техника</button><button onclick="filterCategory('Авто')">🚗 Авто</button><button onclick="filterCategory('Дом')">🏠 Дом</button><button onclick="filterCategory('Мода')">👗 Мода</button>
+  </div>
+  <div class="grid-products" id="products">
+   <div class="product" data-category="Сладости"><div class="product-art">🍬</div><div class="product-info"><strong>Teddy Dino Land</strong><span class="muted">Candy WOW · Тбилиси</span><p class="price">Цена по запросу</p><button class="primary" onclick="showToast('Карточка товара — подключим к базе')">Подробнее</button></div></div>
+   <div class="product" data-category="Сладости"><div class="product-art">🍭</div><div class="product-info"><strong>Желейные драже Popiko</strong><span class="muted">Candy WOW · Батуми</span><p class="price">Цена по запросу</p><button class="primary" onclick="showToast('Карточка товара — подключим к базе')">Подробнее</button></div></div>
+   <div class="product" data-category="Техника"><div class="product-art">🎧</div><div class="product-info"><strong>Наушники</strong><span class="muted">TechStore · Тбилиси</span><p class="price">Цена по запросу</p><button class="primary" onclick="showToast('Карточка товара — подключим к базе')">Подробнее</button></div></div>
+   <div class="product" data-category="Авто"><div class="product-art">🚙</div><div class="product-info"><strong>Автомобили</strong><span class="muted">AutoGeo · Батуми</span><p class="price">Цена по запросу</p><button class="primary" onclick="showToast('Карточка товара — подключим к базе')">Подробнее</button></div></div>
+   <div class="product" data-category="Дом"><div class="product-art">🛋️</div><div class="product-info"><strong>Товары для дома</strong><span class="muted">Geo Home · Тбилиси</span><p class="price">Цена по запросу</p><button class="primary" onclick="showToast('Карточка товара — подключим к базе')">Подробнее</button></div></div>
+   <div class="product" data-category="Мода"><div class="product-art">👜</div><div class="product-info"><strong>Сумка Melisa</strong><span class="muted">Melisa · Грузия</span><p class="price">Цена по запросу</p><button class="primary" onclick="showToast('Карточка товара — подключим к базе')">Подробнее</button></div></div>
+  </div>
+ </section>
 
-<main>
-<div class="post">
- <div class="posthead">
-  <div class="avatar">🍭</div>
-  <div><b>Candy WOW Market</b> <span class="pink">✓</span><br>
-  <small style="color:#999">Тбилиси · Сейчас</small></div>
- </div>
- <div class="postmedia">
-  🍬
-  <div class="play">▶</div>
-  <div class="actions">
-   <button onclick="like(this)">♡<small>328</small></button>
-   <button>💬<small>27</small></button>
-   <button>🔖<small>Сохранить</small></button>
-   <button>↗<small>Поделиться</small></button>
+ <section class="screen" id="chats">
+  <div class="page-title">Сообщения</div>
+  <div class="searchbar">⌕ <input placeholder="Поиск чатов"></div>
+  <div class="chat-row" onclick="openChat('Candy WOW Market','🍭')"><div class="avatar">🍭</div><div><b>Candy WOW Market</b><div class="chat-preview">Здравствуйте! Чем можем помочь?</div></div><span style="margin-left:auto;color:#999">›</span></div>
+  <div class="chat-row" onclick="openChat('AutoGeo','🚗')"><div class="avatar">🚗</div><div><b>AutoGeo</b><div class="chat-preview">Есть новые предложения</div></div><span style="margin-left:auto;color:#999">›</span></div>
+  <div class="chat-row" onclick="openChat('TechStore','📱')"><div class="avatar">📱</div><div><b>TechStore</b><div class="chat-preview">Добрый день!</div></div><span style="margin-left:auto;color:#999">›</span></div>
+  <div class="notice">Демонстрационные чаты. Реальная отправка сообщений появится после подключения Supabase и авторизации пользователей.</div>
+ </section>
+
+ <section class="screen" id="profile">
+  <div class="page-title">Профиль</div>
+  <div class="panel">
+   <div class="row"><div class="big-avatar">👤</div><div><b style="font-size:18px">Мой профиль</b><div class="muted">Покупатель / Продавец</div><div class="muted">Грузия · GEOBAZA</div></div></div>
+   <div class="row" style="margin-top:20px"><div class="stat"><strong id="myPosts">0</strong><span>Публикации</span></div><div class="stat"><strong>0</strong><span>Подписчики</span></div><div class="stat"><strong>0</strong><span>Подписки</span></div></div>
+   <button class="primary" style="width:100%;margin-top:18px" onclick="showToast('Редактирование профиля подключим после регистрации')">Редактировать профиль</button>
+  </div>
+  <div class="panel">
+   <div class="menu-row" onclick="showToast('Здесь будут ваши магазины')">🏪 Мои магазины <span>›</span></div>
+   <div class="menu-row" onclick="showToast('Здесь будут сохранённые публикации')">🔖 Сохранённое <span>›</span></div>
+   <div class="menu-row" onclick="showToast('Здесь будет статистика просмотров')">📊 Статистика <span>›</span></div>
+   <div class="menu-row" onclick="showToast('Настройки появятся здесь')">⚙️ Настройки <span>›</span></div>
+   <div class="menu-row" onclick="showToast('Помощь GEOBAZA')">❔ Помощь <span>›</span></div>
+  </div>
+  <div class="notice">Профиль пока демонстрационный. Регистрация и личные данные будут храниться безопасно после настройки Supabase.</div>
+ </section>
+
+ <nav class="bottom-nav">
+  <button class="selected" data-screen="home" onclick="showScreen('home')"><b>⌂</b>Главная</button>
+  <button data-screen="catalog" onclick="showScreen('catalog')"><b>▦</b>Каталог</button>
+  <button class="create" onclick="openCreate()" aria-label="Создать публикацию">＋</button>
+  <button data-screen="chats" onclick="showScreen('chats')"><b>▢</b>Чаты</button>
+  <button data-screen="profile" onclick="showScreen('profile')"><b>♙</b>Профиль</button>
+ </nav>
+
+ <div class="modal" id="createModal" onclick="if(event.target===this)closeModal('createModal')">
+  <div class="sheet">
+   <div class="sheet-head">Создать публикацию <button class="close" onclick="closeModal('createModal')">×</button></div>
+   <label>Фото или видео</label>
+   <div class="upload-box">＋<br>Выберите фото или видео с телефона<br><small>Предпросмотр будет показан перед публикацией</small></div>
+   <input class="field" id="mediaFile" type="file" accept="image/*,video/*" multiple>
+   <label>Описание</label><textarea class="field" id="postText" placeholder="Что хотите рассказать покупателям?"></textarea>
+   <label>Город</label><select class="field" id="postCity"><option>Тбилиси</option><option>Батуми</option><option>Кутаиси</option><option>Рустави</option><option>Другой город</option></select>
+   <label>Категория</label><select class="field" id="postCategory"><option>Товары</option><option>Сладости</option><option>Техника</option><option>Авто</option><option>Дом</option><option>Услуги</option><option>Другое</option></select>
+   <button class="primary" style="width:100%" onclick="publishDemo()">Добавить в ленту (демо)</button>
+   <div class="muted" style="margin-top:10px">Пока публикация сохраняется только в этой открытой странице. Для общей ленты подключим базу данных.</div>
   </div>
  </div>
- <div class="description">
-  <b>Новинка! Teddy Dino Land 🦖</b><br>
-  Желейные драже с сюрпризом!<br>
-  Опт и розница. Тбилиси и Батуми!<br>
-  <span class="pink">#GEOBAZA #Candy #Teddy</span>
- </div>
-</div>
 
-<div class="post">
- <div class="posthead">
-  <div class="avatar">🚗</div>
-  <div><b>AutoGeo</b><br><small style="color:#999">Батуми · Сегодня</small></div>
- </div>
- <div class="postmedia" style="background:linear-gradient(140deg,#152b44,#101010)">
-  🚘
-  <div class="play">▶</div>
-  <div class="actions">
-   <button onclick="like(this)">♡<small>124</small></button>
-   <button>💬<small>12</small></button>
-   <button>🔖<small>Сохранить</small></button>
-   <button>↗<small>Поделиться</small></button>
+ <div class="modal" id="commentsModal" onclick="if(event.target===this)closeModal('commentsModal')">
+  <div class="sheet">
+   <div class="sheet-head">Комментарии <button class="close" onclick="closeModal('commentsModal')">×</button></div>
+   <div id="commentsList"><div class="comment"><b>Нино К.</b><br>А есть оптовая цена?<br><small>15 мин · Ответить</small></div><div class="comment"><b>Георгий Д.</b><br>Можно фото поближе?<br><small>10 мин · Ответить</small></div></div>
+   <div class="comment-form"><input id="commentInput" placeholder="Написать комментарий..."><button class="primary" onclick="addComment()">➤</button></div>
   </div>
  </div>
- <div class="description">
-  <b>Автомобили в Грузии</b><br>
-  Продажа и обмен. Пишите продавцу!
+
+ <div class="modal" id="chatModal" onclick="if(event.target===this)closeModal('chatModal')">
+  <div class="sheet">
+   <div class="sheet-head"><span id="chatTitle">Чат</span><button class="close" onclick="closeModal('chatModal')">×</button></div>
+   <div id="chatMessages"><div class="comment">Здравствуйте! Чем можем помочь?</div></div>
+   <div class="comment-form"><input id="chatInput" placeholder="Сообщение..."><button class="primary" onclick="sendChat()">➤</button></div>
+   <div class="muted" style="margin-top:10px">Демонстрационный чат — сообщения пока видны только на этом устройстве.</div>
+  </div>
  </div>
+ <div id="toast" style="position:absolute;z-index:80;bottom:90px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:11px 16px;border-radius:20px;font-size:13px;display:none;max-width:90%;text-align:center"></div>
 </div>
-</main>
-
-<nav>
- <button class="selected">⌂<br>Главная</button>
- <button>▦<br>Каталог</button>
- <button class="plus" onclick="alert('Создание публикации скоро!')">＋</button>
- <button>▢<br>Чаты</button>
- <button>♙<br>Профиль</button>
-</nav>
-
 <script>
-function like(btn){
- let n=btn.querySelector('small');
- let count=parseInt(n.textContent);
- if(btn.dataset.liked==="yes"){
-  btn.dataset.liked="no";
-  btn.firstChild.textContent="♡";
-  n.textContent=count-1;
- }else{
-  btn.dataset.liked="yes";
-  btn.firstChild.textContent="♥";
-  n.textContent=count+1;
- }
+const screens=['home','catalog','chats','profile'];
+let currentChat='';
+function showScreen(id){
+ screens.forEach(s=>document.getElementById(s).classList.toggle('active',s===id));
+ document.querySelectorAll('.bottom-nav button[data-screen]').forEach(b=>b.classList.toggle('selected',b.dataset.screen===id));
+ if(id==='home')document.getElementById('feed').scrollTop=0;
+}
+function showToast(message){
+ const t=document.getElementById('toast');t.textContent=message;t.style.display='block';
+ clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600);
+}
+function toggleLike(btn){
+ const small=btn.querySelector('small');let n=parseInt(small.textContent)||0;
+ const liked=btn.classList.toggle('liked');btn.firstChild.textContent=liked?'♥':'♡';small.textContent=liked?n+1:n-1;
+}
+function toggleSave(btn){
+ const saved=btn.dataset.saved==='yes';btn.dataset.saved=saved?'no':'yes';
+ btn.innerHTML=(saved?'🔖':'💛')+'<small>'+(saved?'Сохранить':'Сохранено')+'</small>';
+ showToast(saved?'Удалено из сохранённого':'Добавлено в сохранённое');
+}
+function sharePost(){
+ if(navigator.share){navigator.share({title:'GEOBAZA',text:'Посмотри публикацию в GEOBAZA'}).catch(()=>{});}
+ else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(()=>showToast('Ссылка скопирована')).catch(()=>showToast('Поделиться публикацией'));}
+ else showToast('Поделиться публикацией GEOBAZA');
+}
+function openCreate(){document.getElementById('createModal').classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+function publishDemo(){
+ const text=document.getElementById('postText').value.trim();
+ const fileInput=document.getElementById('mediaFile');
+ if(!text&&!fileInput.files.length){showToast('Добавьте фото, видео или описание');return}
+ const file=fileInput.files[0];let media='✨';
+ if(file){media='';}
+ const card=document.createElement('article');card.className='video-card';
+ const bg=document.createElement('div');bg.className='media-bg';
+ if(file){
+  const url=URL.createObjectURL(file);
+  if(file.type.startsWith('video/')){const v=document.createElement('video');v.src=url;v.controls=true;v.autoplay=true;v.muted=true;v.loop=true;bg.appendChild(v);}
+  else{const img=document.createElement('img');img.src=url;img.alt='Загруженная публикация';bg.appendChild(img);}
+ }else{bg.textContent=media;}
+ const shade=document.createElement('div');shade.className='media-shade';
+ const info=document.createElement('div');info.className='post-info';
+ const city=document.getElementById('postCity').value;
+ const caption=document.createElement('div');caption.className='caption';caption.textContent=text||file.name;
+ info.innerHTML='<div class="author"><div class="avatar">👤</div><div>Мой профиль<div class="location">'+city+' · Сейчас</div></div></div>';
+ info.appendChild(caption);
+ const actions=document.createElement('div');actions.className='side-actions';
+ actions.innerHTML='<button onclick="toggleLike(this)">♡<small>0</small></button><button onclick="openComments(\'Моя публикация\')">●<small>0</small></button><button onclick="toggleSave(this)">🔖<small>Сохранить</small></button><button onclick="sharePost()">↗<small>Поделиться</small></button>';
+ card.append(bg,shade,info,actions);document.getElementById('feed').prepend(card);
+ document.getElementById('myPosts').textContent=String((parseInt(document.getElementById('myPosts').textContent)||0)+1);
+ closeModal('createModal');document.getElementById('postText').value='';fileInput.value='';showScreen('home');showToast('Публикация добавлена в демо-ленту');
+}
+function openComments(author){
+ document.getElementById('commentsModal').classList.add('open');
+ document.getElementById('commentInput').value='';
+}
+function addComment(){
+ const input=document.getElementById('commentInput');const value=input.value.trim();if(!value)return;
+ const item=document.createElement('div');item.className='comment';
+ const b=document.createElement('b');b.textContent='Вы';
+ const p=document.createElement('div');p.textContent=value;
+ const small=document.createElement('small');small.textContent='Только что';
+ item.append(b,p,small);document.getElementById('commentsList').appendChild(item);input.value='';
+}
+function openChat(name,emoji){
+ currentChat=name;document.getElementById('chatTitle').textContent=emoji+' '+name;
+ document.getElementById('chatModal').classList.add('open');
+}
+function sendChat(){
+ const input=document.getElementById('chatInput');const value=input.value.trim();if(!value)return;
+ const item=document.createElement('div');item.className='comment';item.style.textAlign='right';item.textContent=value;
+ document.getElementById('chatMessages').appendChild(item);input.value='';
+}
+function filterProducts(){
+ const q=document.getElementById('productSearch').value.toLowerCase();
+ document.querySelectorAll('.product').forEach(p=>p.classList.toggle('hidden',!p.textContent.toLowerCase().includes(q)));
+}
+function filterCategory(category){
+ document.querySelectorAll('.product').forEach(p=>p.classList.toggle('hidden',category!=='Все'&&p.dataset.category!==category));
+}
+function setFeedTab(btn,label){
+ document.querySelectorAll('#feedTabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ if(label==='Рядом')showToast('Для поиска рядом включим геолокацию после настройки разрешений');
+ else if(label==='Подписки')showToast('Лента подписок заработает после регистрации');
+ else if(label==='Популярное')showToast('Популярная лента будет формироваться по просмотрам и лайкам');
+}
+function changeLang(lang){
+ const names={ru:'Русский',ka:'ქართული',az:'Azərbaycan dili'};
+ showToast('Выбран язык: '+names[lang]+' — полный перевод подключим следующим этапом');
 }
 </script>
 </body>
