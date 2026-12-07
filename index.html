@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>GEOBAZA</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080808;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ position:sticky;top:0;background:#080808;
+ padding:16px;z-index:10;
+ display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #252525;
+}
+.logo{font-size:25px;font-weight:900}
+.logo span{color:#ff1493}
+button{cursor:pointer;border:0}
+.tabs{
+ display:flex;justify-content:space-around;
+ padding:14px 4px;color:#aaa;
+}
+.tabs span{padding:9px;font-size:13px}
+.tabs .active{background:#ed168d;color:white;border-radius:20px}
+.storybar{display:flex;gap:14px;overflow:auto;padding:12px}
+.story{text-align:center;min-width:60px;font-size:11px}
+.circle{
+ width:55px;height:55px;border-radius:50%;
+ border:3px solid #ed168d;
+ display:grid;place-items:center;font-size:23px;
+ background:#222;margin:auto auto 6px;
+}
+.post{
+ margin:12px;border:1px solid #292929;
+ border-radius:16px;overflow:hidden;
+ background:#141414;
+}
+.posthead{padding:12px;display:flex;align-items:center;gap:9px}
+.avatar{
+ width:37px;height:37px;border-radius:50%;
+ background:#ed168d;display:grid;place-items:center;
+}
+.postmedia{
+ height:430px;position:relative;
+ display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(145deg,#40102f,#111,#28113c);
+ font-size:75px;
+}
+.play{
+ position:absolute;background:#0009;
+ border-radius:50%;padding:15px;font-size:25px;
+}
+.actions{
+ position:absolute;right:12px;bottom:18px;
+ display:grid;gap:19px;text-align:center;
+}
+.actions button{background:transparent;color:white;font-size:25px}
+.actions small{display:block;font-size:11px}
+.description{padding:12px;font-size:14px;line-height:1.6}
+.pink{color:#ff1493}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#101010;border-top:1px solid #333;
+ display:flex;justify-content:space-around;
+ padding:12px 4px calc(12px + env(safe-area-inset-bottom));
+ z-index:20;
+}
+nav button{background:none;color:#aaa;font-size:12px}
+nav .selected{color:#ff1493}
+nav .plus{
+ background:#ed168d;color:white;
+ width:48px;height:43px;border-radius:14px;font-size:27px;
+}
+main{padding-bottom:85px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo"><span>📍</span> GEOBAZA</div>
+ <div>🔍　🔔</div>
+</header>
+
+<div class="tabs">
+ <span class="active">Для вас</span>
+ <span>Подписки</span>
+ <span>Рядом</span>
+ <span>Новинки</span>
+</div>
+
+<div class="storybar">
+ <div class="story"><div class="circle">＋</div>История</div>
+ <div class="story"><div class="circle">🍬</div>Candy WOW</div>
+ <div class="story"><div class="circle">📱</div>Техника</div>
+ <div class="story"><div class="circle">🚗</div>Авто</div>
+ <div class="story"><div class="circle">🏠</div>Дом</div>
+</div>
+
+<main>
+<div class="post">
+ <div class="posthead">
+  <div class="avatar">🍭</div>
+  <div><b>Candy WOW Market</b> <span class="pink">✓</span><br>
+  <small style="color:#999">Тбилиси · Сейчас</small></div>
+ </div>
+ <div class="postmedia">
+  🍬
+  <div class="play">▶</div>
+  <div class="actions">
+   <button onclick="like(this)">♡<small>328</small></button>
+   <button>💬<small>27</small></button>
+   <button>🔖<small>Сохранить</small></button>
+   <button>↗<small>Поделиться</small></button>
+  </div>
+ </div>
+ <div class="description">
+  <b>Новинка! Teddy Dino Land 🦖</b><br>
+  Желейные драже с сюрпризом!<br>
+  Опт и розница. Тбилиси и Батуми!<br>
+  <span class="pink">#GEOBAZA #Candy #Teddy</span>
+ </div>
+</div>
+
+<div class="post">
+ <div class="posthead">
+  <div class="avatar">🚗</div>
+  <div><b>AutoGeo</b><br><small style="color:#999">Батуми · Сегодня</small></div>
+ </div>
+ <div class="postmedia" style="background:linear-gradient(140deg,#152b44,#101010)">
+  🚘
+  <div class="play">▶</div>
+  <div class="actions">
+   <button onclick="like(this)">♡<small>124</small></button>
+   <button>💬<small>12</small></button>
+   <button>🔖<small>Сохранить</small></button>
+   <button>↗<small>Поделиться</small></button>
+  </div>
+ </div>
+ <div class="description">
+  <b>Автомобили в Грузии</b><br>
+  Продажа и обмен. Пишите продавцу!
+ </div>
+</div>
+</main>
+
+<nav>
+ <button class="selected">⌂<br>Главная</button>
+ <button>▦<br>Каталог</button>
+ <button class="plus" onclick="alert('Создание публикации скоро!')">＋</button>
+ <button>▢<br>Чаты</button>
+ <button>♙<br>Профиль</button>
+</nav>
+
+<script>
+function like(btn){
+ let n=btn.querySelector('small');
+ let count=parseInt(n.textContent);
+ if(btn.dataset.liked==="yes"){
+  btn.dataset.liked="no";
+  btn.firstChild.textContent="♡";
+  n.textContent=count-1;
+ }else{
+  btn.dataset.liked="yes";
+  btn.firstChild.textContent="♥";
+  n.textContent=count+1;
+ }
+}
+</script>
+</body>
+</html>
